@@ -1,19 +1,437 @@
+
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090d0c"><title>AO Bot — Personal Assistant</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d0c">
+<title>AO Bot — Personal Assistant</title>
 <style>
-:root{--bg:#090d0c;--panel:#111917;--panel2:#17211e;--line:#26332e;--text:#edf5f0;--muted:#91a49a;--green:#45d483;--green2:#173d2b;--red:#ff7777;--yellow:#f2c66d}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#173c2a 0,transparent 34%),var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer}.app{max-width:1100px;margin:auto;padding:18px 16px 100px}.top{display:flex;justify-content:space-between;align-items:center;margin:8px 0 24px}.brand{display:flex;gap:11px;align-items:center}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#65f0a1,#14864d);color:#062012;display:grid;place-items:center;font-weight:900;font-size:18px;box-shadow:0 8px 30px #31ce7750}.brand h1{font-size:19px;margin:0;letter-spacing:.2px}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}.pill{border:1px solid #315441;background:#10251a;color:#8df0b6;border-radius:99px;padding:7px 10px;font-size:11px}.hero{padding:23px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(125deg,#14231c,#101715 65%);margin-bottom:17px}.eyebrow{color:var(--green);font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.hero h2{font-size:clamp(25px,6vw,36px);margin:9px 0}.hero p{color:var(--muted);line-height:1.5;margin:0;max-width:600px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}.stat{background:#0c1411;border:1px solid var(--line);border-radius:15px;padding:13px}.stat strong{font-size:23px;display:block}.stat span{font-size:11px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.card{background:linear-gradient(145deg,var(--panel),#0e1512);border:1px solid var(--line);border-radius:18px;padding:17px;min-width:0}.card h3{font-size:15px;margin:0 0 13px}.wide{grid-column:1/-1}.muted{color:var(--muted)}.small{font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 13px}.btn.primary{background:var(--green);color:#062012;border-color:var(--green);font-weight:750}.btn.ghost{background:transparent}.btn.danger{color:var(--red)}.field{width:100%;background:#0b120f;border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--text);outline:none;margin:5px 0 10px}.field:focus{border-color:var(--green)}label{font-size:12px;color:var(--muted)}.task{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}.task:first-child{border-top:0}.task input{accent-color:var(--green);margin-top:4px}.taskmain{flex:1;min-width:0}.taskmain b{display:block;font-size:13px;overflow-wrap:anywhere}.taskmain small{color:var(--muted)}.done b{text-decoration:line-through;color:#718078}.tag{font-size:10px;padding:4px 7px;border-radius:99px;background:#1b3025;color:#9beab8;white-space:nowrap}.empty{color:var(--muted);font-size:13px;padding:12px 0}.nav{position:fixed;bottom:0;left:0;right:0;background:#0b110fee;backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;justify-content:center;gap:3px;padding:9px 6px calc(9px + env(safe-area-inset-bottom));z-index:4}.nav button{flex:1;max-width:130px;border:0;background:transparent;color:var(--muted);padding:8px 3px;border-radius:11px;font-size:10px}.nav button span{display:block;font-size:18px;margin-bottom:3px}.nav button.active{background:#183323;color:var(--green)}.view{display:none}.view.active{display:block}.chatbox{height:300px;overflow:auto;background:#0b120f;border:1px solid var(--line);border-radius:13px;padding:12px;margin-bottom:10px}.bubble{max-width:88%;padding:10px 12px;border-radius:13px;margin:8px 0;font-size:13px;line-height:1.5;white-space:pre-wrap}.bot{background:#1a2922;border:1px solid #2a4637}.user{background:#205a3b;margin-left:auto}.chatrow{display:flex;gap:7px}.chatrow .field{margin:0}.item{padding:12px 0;border-top:1px solid var(--line)}.item:first-child{border-top:0}.item b{font-size:13px}.item p{color:var(--muted);font-size:12px;margin:5px 0 0;line-height:1.45}.notice{border:1px solid #55472a;background:#241e11;color:#e9d49f;padding:12px;border-radius:13px;font-size:12px;line-height:1.5;margin-top:13px}.footer{text-align:center;color:#617168;font-size:11px;margin:24px 0}.hidden{display:none!important}@media(min-width:760px){.app{padding-top:28px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.wide{grid-column:span 2}.nav{position:sticky;bottom:auto;border:1px solid var(--line);border-radius:15px;margin-bottom:18px}.nav button{max-width:none}.hero{padding:30px}}
-</style></head><body><main class="app">
-<header class="top"><div class="brand"><div class="logo">AO</div><div><h1>AO Bot</h1><p>Your personal command centre</p></div></div><span class="pill">● LOCAL MODE</span></header>
-<nav class="nav" id="nav"><button class="active" data-view="home"><span>⌂</span>Home</button><button data-view="chat"><span>✳</span>Assistant</button><button data-view="tasks"><span>✓</span>Tasks</button><button data-view="social"><span>◎</span>Social</button><button data-view="memory"><span>◈</span>Memory</button></nav>
-<section class="view active" id="home"><div class="hero"><div class="eyebrow">Personal AI workspace</div><h2>Good to have you here.</h2><p>Plan your day, organise tasks and keep your ideas in one place. Your information stays in this browser on this device.</p><div class="stats"><div class="stat"><strong id="statOpen">0</strong><span>Open tasks</span></div><div class="stat"><strong id="statDone">0</strong><span>Completed</span></div><div class="stat"><strong id="statPosts">0</strong><span>Content ideas</span></div></div></div><div class="grid"><div class="card wide"><h3>Today's tasks</h3><div id="homeTasks"></div><button class="btn ghost" onclick="show('tasks')">View all tasks →</button></div><div class="card"><h3>Quick actions</h3><div class="actions"><button class="btn primary" onclick="show('tasks');document.getElementById('taskTitle').focus()">＋ New task</button><button class="btn" onclick="show('chat')">✳ Ask AO Bot</button><button class="btn" onclick="show('social')">＋ Content idea</button></div></div><div class="card"><h3>Next up</h3><div id="nextTask" class="muted small">No scheduled tasks yet.</div></div></div></section>
-<section class="view" id="chat"><div class="card"><div class="eyebrow">AO assistant</div><h2 style="margin:7px 0 4px">What can I help with?</h2><p class="muted small">This first version uses built-in commands and templates. Live AI will require a securely connected AI service.</p><div class="chatbox" id="chatbox"><div class="bubble bot">Hello! I'm AO Bot. I can help organise tasks, explain this prototype and capture ideas. Try: “Add task: prepare a content calendar tomorrow at 10:00”.</div></div><div class="chatrow"><input class="field" id="chatInput" placeholder="Message AO Bot…"><button class="btn primary" id="sendChat">Send</button></div><div class="actions" style="margin-top:10px"><button class="btn" onclick="quickChat('Show my tasks')">Show my tasks</button><button class="btn" onclick="quickChat('What can you do?')">What can you do?</button></div></div></section>
-<section class="view" id="tasks"><div class="card"><div class="eyebrow">Stay organised</div><h2 style="margin:7px 0 16px">Task manager</h2><label for="taskTitle">Task name</label><input class="field" id="taskTitle" placeholder="e.g. Prepare a new release plan"><div class="grid" style="grid-template-columns:1fr 1fr;gap:8px"><div><label for="taskDate">Date</label><input class="field" id="taskDate" type="date"></div><div><label for="taskTime">Time</label><input class="field" id="taskTime" type="time"></div></div><label for="taskRepeat">Repeat</label><select class="field" id="taskRepeat"><option value="none">Does not repeat</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select><button class="btn primary" id="addTask">＋ Add task</button></div><div class="card" style="margin-top:13px"><h3>Your tasks</h3><div id="taskList"></div></div><div class="notice">Prototype limitation: tasks are saved on this device. This page cannot reliably run scheduled actions while Safari is closed or your phone is offline. Cloud scheduling will be a later deployment step.</div></section>
-<section class="view" id="social"><div class="card"><div class="eyebrow">Creator workspace</div><h2 style="margin:7px 0">Social media planner</h2><p class="muted small">Plan content for your connected-platform goals. Nothing is published from this prototype.</p><label>Platform</label><select class="field" id="postPlatform"><option>Instagram</option><option>TikTok</option><option>WhatsApp</option><option>X</option><option>Spotify for Artists</option></select><label>Content idea / caption draft</label><textarea class="field" id="postText" rows="3" placeholder="Write your idea…"></textarea><label>Planned date</label><input class="field" type="date" id="postDate"><button class="btn primary" id="addPost">Save content idea</button></div><div class="card" style="margin-top:13px"><h3>Content ideas</h3><div id="postList"></div></div><div class="notice">Publishing requires official platform access, account permissions and internet connectivity. This is a planner, not an account connection.</div></section>
-<section class="view" id="memory"><div class="card"><div class="eyebrow">Your workspace data</div><h2 style="margin:7px 0">Memory & preferences</h2><p class="muted small">Save notes that AO Bot can display in this browser. Avoid storing passwords, private keys or sensitive account information.</p><textarea class="field" id="memoryText" rows="6" placeholder="Your preferences, goals and useful notes…"></textarea><button class="btn primary" id="saveMemory">Save memory</button><p id="memoryStatus" class="muted small"></p></div><div class="card" style="margin-top:13px"><h3>Data controls</h3><p class="muted small">Export your tasks, content ideas and notes as a JSON backup, or clear local prototype data.</p><div class="actions"><button class="btn" id="exportData">Export backup</button><button class="btn danger" id="clearData">Clear local data</button></div></div><div class="notice">Your information is stored in this browser's local storage. Clearing browser data or changing devices may remove it. Export a backup to keep a copy.</div></section>
-<div class="footer">AO Bot prototype · Free local edition · Built for mobile</div></main>
+:root{--bg:#090d0c;--panel:#111917;--panel2:#17211e;--line:#26332e;--text:#edf5f0;--muted:#91a49a;--green:#45d483;--red:#ff7777}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 85% -10%,#173c2a 0,transparent 34%),var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.app{max-width:1100px;margin:auto;padding:18px 16px 100px}
+.top{display:flex;justify-content:space-between;align-items:center;margin:8px 0 24px}
+.brand{display:flex;gap:11px;align-items:center}
+.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#65f0a1,#14864d);color:#062012;display:grid;place-items:center;font-weight:900;font-size:18px;box-shadow:0 8px 30px #31ce7750}
+.brand h1{font-size:19px;margin:0}
+.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.pill{border:1px solid #315441;background:#10251a;color:#8df0b6;border-radius:99px;padding:7px 10px;font-size:11px}
+.hero{padding:23px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(125deg,#14231c,#101715 65%);margin-bottom:17px}
+.eyebrow{color:var(--green);font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+.hero h2{font-size:clamp(25px,6vw,36px);margin:9px 0}
+.hero p{color:var(--muted);line-height:1.5;margin:0;max-width:600px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.stat{background:#0c1411;border:1px solid var(--line);border-radius:15px;padding:13px}
+.stat strong{font-size:23px;display:block}
+.stat span{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.card{background:linear-gradient(145deg,var(--panel),#0e1512);border:1px solid var(--line);border-radius:18px;padding:17px;min-width:0}
+.card h3{font-size:15px;margin:0 0 13px}
+.wide{grid-column:1/-1}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 13px}
+.btn.primary{background:var(--green);color:#062012;border-color:var(--green);font-weight:750}
+.btn.ghost{background:transparent}
+.btn.danger{color:var(--red)}
+.field{width:100%;background:#0b120f;border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--text);outline:none;margin:5px 0 10px}
+.field:focus{border-color:var(--green)}
+label{font-size:12px;color:var(--muted)}
+.task{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.task:first-child{border-top:0}
+.task input{accent-color:var(--green);margin-top:4px}
+.taskmain{flex:1;min-width:0}
+.taskmain b{display:block;font-size:13px;overflow-wrap:anywhere}
+.taskmain small{color:var(--muted)}
+.done b{text-decoration:line-through;color:#718078}
+.empty{color:var(--muted);font-size:13px;padding:12px 0}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0b110fee;backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;justify-content:center;gap:3px;padding:9px 6px calc(9px + env(safe-area-inset-bottom));z-index:4}
+.nav button{flex:1;max-width:130px;border:0;background:transparent;color:var(--muted);padding:8px 3px;border-radius:11px;font-size:10px}
+.nav button span{display:block;font-size:18px;margin-bottom:3px}
+.nav button.active{background:#183323;color:var(--green)}
+.view{display:none}
+.view.active{display:block}
+.chatbox{height:300px;overflow:auto;background:#0b120f;border:1px solid var(--line);border-radius:13px;padding:12px;margin-bottom:10px}
+.bubble{max-width:88%;padding:10px 12px;border-radius:13px;margin:8px 0;font-size:13px;line-height:1.5;white-space:pre-wrap}
+.bot{background:#1a2922;border:1px solid #2a4637}
+.user{background:#205a3b;margin-left:auto}
+.chatrow{display:flex;gap:7px}
+.chatrow .field{margin:0}
+.item{padding:12px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.item b{font-size:13px}
+.item p{color:var(--muted);font-size:12px;margin:5px 0 0;line-height:1.45}
+.notice{border:1px solid #55472a;background:#241e11;color:#e9d49f;padding:12px;border-radius:13px;font-size:12px;line-height:1.5;margin-top:13px}
+.footer{text-align:center;color:#617168;font-size:11px;margin:24px 0}
+@media(min-width:760px){
+.app{padding-top:28px}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wide{grid-column:span 2}
+.nav{position:sticky;bottom:auto;border:1px solid var(--line);border-radius:15px;margin-bottom:18px}
+.nav button{max-width:none}
+.hero{padding:30px}
+}
+</style>
+</head>
+<body>
+<main class="app">
+
+<header class="top">
+<div class="brand">
+<div class="logo">AO</div>
+<div><h1>AO Bot</h1><p>Your personal command centre</p></div>
+</div>
+<span class="pill" id="connectionStatus">● CHECKING BACKEND…</span>
+</header>
+
+<nav class="nav" id="nav">
+<button class="active" data-view="home"><span>⌂</span>Home</button>
+<button data-view="chat"><span>✳</span>Assistant</button>
+<button data-view="tasks"><span>✓</span>Tasks</button>
+<button data-view="social"><span>◎</span>Social</button>
+<button data-view="memory"><span>◈</span>Memory</button>
+</nav>
+
+<section class="view active" id="home">
+<div class="hero">
+<div class="eyebrow">Personal AI workspace</div>
+<h2>Good to have you here.</h2>
+<p>Plan your day, organise tasks and keep your ideas in one place.</p>
+<div class="stats">
+<div class="stat"><strong id="statOpen">0</strong><span>Open tasks</span></div>
+<div class="stat"><strong id="statDone">0</strong><span>Completed</span></div>
+<div class="stat"><strong id="statPosts">0</strong><span>Content ideas</span></div>
+</div>
+</div>
+<div class="grid">
+<div class="card wide">
+<h3>Today's tasks</h3>
+<div id="homeTasks"></div>
+<button class="btn ghost" onclick="show('tasks')">View all tasks →</button>
+</div>
+<div class="card">
+<h3>Quick actions</h3>
+<div class="actions">
+<button class="btn primary" onclick="show('tasks');document.getElementById('taskTitle').focus()">＋ New task</button>
+<button class="btn" onclick="show('chat')">✳ Ask AO Bot</button>
+<button class="btn" onclick="show('social')">＋ Content idea</button>
+</div>
+</div>
+<div class="card">
+<h3>Next up</h3>
+<div id="nextTask" class="muted small">No scheduled tasks yet.</div>
+</div>
+</div>
+</section>
+
+<section class="view" id="chat">
+<div class="card">
+<div class="eyebrow">AO assistant</div>
+<h2 style="margin:7px 0 4px">What can I help with?</h2>
+<p class="muted small">This version has built-in commands. Live AI is not yet connected.</p>
+<div class="chatbox" id="chatbox">
+<div class="bubble bot">Hello! I'm AO Bot. I can help organise tasks and capture ideas. Try: “Add task: prepare a content calendar”.</div>
+</div>
+<div class="chatrow">
+<input class="field" id="chatInput" placeholder="Message AO Bot…">
+<button class="btn primary" id="sendChat">Send</button>
+</div>
+<div class="actions" style="margin-top:10px">
+<button class="btn" onclick="quickChat('Show my tasks')">Show my tasks</button>
+<button class="btn" onclick="quickChat('What can you do?')">What can you do?</button>
+</div>
+</div>
+</section>
+
+<section class="view" id="tasks">
+<div class="card">
+<div class="eyebrow">Stay organised</div>
+<h2 style="margin:7px 0 16px">Task manager</h2>
+<label for="taskTitle">Task name</label>
+<input class="field" id="taskTitle" placeholder="e.g. Prepare a new release plan">
+<div class="grid" style="grid-template-columns:1fr 1fr;gap:8px">
+<div><label for="taskDate">Date</label><input class="field" id="taskDate" type="date"></div>
+<div><label for="taskTime">Time</label><input class="field" id="taskTime" type="time"></div>
+</div>
+<label for="taskRepeat">Repeat</label>
+<select class="field" id="taskRepeat">
+<option value="none">Does not repeat</option>
+<option value="daily">Daily</option>
+<option value="weekly">Weekly</option>
+<option value="monthly">Monthly</option>
+</select>
+<button class="btn primary" id="addTask">＋ Add task</button>
+</div>
+<div class="card" style="margin-top:13px">
+<h3>Your tasks</h3><div id="taskList"></div>
+</div>
+<div class="notice">Tasks are saved in this browser on this device. Cloud scheduling is not enabled yet.</div>
+</section>
+
+<section class="view" id="social">
+<div class="card">
+<div class="eyebrow">Creator workspace</div>
+<h2 style="margin:7px 0">Social media planner</h2>
+<p class="muted small">Plan content ideas. Nothing is published from this planner.</p>
+<label>Platform</label>
+<select class="field" id="postPlatform">
+<option>Instagram</option><option>TikTok</option><option>WhatsApp</option><option>X</option><option>Spotify for Artists</option>
+</select>
+<label>Content idea / caption draft</label>
+<textarea class="field" id="postText" rows="3" placeholder="Write your idea…"></textarea>
+<label>Planned date</label>
+<input class="field" type="date" id="postDate">
+<button class="btn primary" id="addPost">Save content idea</button>
+</div>
+<div class="card" style="margin-top:13px">
+<h3>Content ideas</h3><div id="postList"></div>
+</div>
+<div class="notice">Publishing requires official platform access and account permissions. This is a planner, not an account connection.</div>
+</section>
+
+<section class="view" id="memory">
+<div class="card">
+<div class="eyebrow">Your workspace data</div>
+<h2 style="margin:7px 0">Memory & preferences</h2>
+<p class="muted small">Save notes in this browser. Avoid storing passwords, private keys or sensitive account information.</p>
+<textarea class="field" id="memoryText" rows="6" placeholder="Your preferences, goals and useful notes…"></textarea>
+<button class="btn primary" id="saveMemory">Save memory</button>
+<p id="memoryStatus" class="muted small"></p>
+</div>
+<div class="card" style="margin-top:13px">
+<h3>Data controls</h3>
+<p class="muted small">Export your tasks, content ideas and notes, or clear local data.</p>
+<div class="actions">
+<button class="btn" id="exportData">Export backup</button>
+<button class="btn danger" id="clearData">Clear local data</button>
+</div>
+</div>
+<div class="notice">Your information is stored in this browser's local storage. Export a backup to keep a copy.</div>
+</section>
+
+<div class="footer">AO Bot · Personal assistant prototype</div>
+</main>
+
 <script>
-const KEY='ao-bot-v1';let db=load();function load(){try{return JSON.parse(localStorage.getItem(KEY))||{tasks:[],posts:[],memory:''}}catch(e){return{tasks:[],posts:[],memory:''}}}function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function show(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===v));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===v));window.scrollTo(0,0)}document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));
-function taskMarkup(t){return `<div class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask('${t.id}')"><div class="taskmain"><b>${esc(t.title)}</b><small>${t.date?esc(t.date):'No date'} ${t.time?' · '+esc(t.time):''} · ${esc(t.repeat||'none')}</small></div><button class="btn ghost danger" style="padding:5px 8px" onclick="deleteTask('${t.id}')">×</button></div>`}function render(){let open=db.tasks.filter(t=>!t.done),done=db.tasks.filter(t=>t.done);document.getElementById('statOpen').textContent=open.length;document.getElementById('statDone').textContent=done.length;document.getElementById('statPosts').textContent=db.posts.length;document.getElementById('taskList').innerHTML=db.tasks.length?db.tasks.slice().sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')).map(taskMarkup).join(''):'<div class="empty">No tasks yet. Add your first task above.</div>';let today=new Date().toISOString().slice(0,10);let todays=db.tasks.filter(t=>!t.done&&(!t.date||t.date===today));document.getElementById('homeTasks').innerHTML=todays.length?todays.slice(0,4).map(taskMarkup).join(''):'<div class="empty">Nothing planned for today. Enjoy the breathing room.</div>';let next=open.filter(t=>t.date).sort((a,b)=>a.date.localeCompare(b.date))[0];document.getElementById('nextTask').textContent=next?next.title+' — '+next.date+(next.time?' at '+next.time:''):'No dated tasks yet.';document.getElementById('postList').innerHTML=db.posts.length?db.posts.slice().reverse().map((p,i)=>`<div class="item"><b>${esc(p.platform)} · ${esc(p.date||'Unscheduled')}</b><p>${esc(p.text)}</p><button class="btn ghost danger" style="margin-top:8px;padding:5px 8px" onclick="deletePost(${db.posts.length-1-i})">Delete</button></div>`).join(''):'<div class="empty">No content ideas saved yet.</div>';document.getElementById('memoryText').value=db.memory||''}
-function addTask(title,date,time,repeat){if(!title.trim())return false;db.tasks.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),title:title.trim(),date,time,repeat,done:false,created:new Date().toISOString()});save();return true}document.getElementById('addTask').onclick=()=>{let ok=addTask(document.getElementById('taskTitle').value,document.getElementById('taskDate').value,document.getElementById('taskTime').value,document.getElementById('taskRepeat').value);if(ok){document.getElementById('taskTitle').value='';document.getElementById('taskTitle').focus()}};window.toggleTask=id=>{let t=db.tasks.find(x=>x.id===id);if(t)t.done=!t.done;save()};window.deleteTask=id=>{db.tasks=db.tasks.filter(x=>x.id!==id);save()};document.getElementById('addPost').onclick=()=>{let text=document.getElementById('postText').value.trim();if(!text)return;db.posts.push({platform:document.getElementById('postPlatform').value,text,date:document.getElementById('postDate').value});document.getElementById('postText').value='';save()};window.deletePost=i=>{db.posts.splice(i,1);save()};document.getElementById('saveMemory').onclick=()=>{db.memory=document.getElementById('memoryText').value;save();document.getElementById('memoryStatus').textContent='Saved on this device.'};document.getElementById('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ao-bot-backup.json';a.click();URL.revokeObjectURL(a.href)};document.getElementById('clearData').onclick=()=>{if(confirm('Delete all AO Bot prototype data from this browser? Export a backup first if you need one.')){db={tasks:[],posts:[],memory:''};save()}};
-function say(who,msg){let d=document.createElement('div');d.className='bubble '+who;d.textContent=msg;let box=document.getElementById('chatbox');box.appendChild(d);box.scrollTop=box.scrollHeight}function respond(msg){let s=msg.trim(),low=s.toLowerCase();if(low.startsWith('add task:')){let title=s.slice(9).trim();let date='',time='';let dm=title.match(/\b(\d{4}-\d{2}-\d{2})\b/);if(dm){date=dm[1];title=title.replace(dm[0],'').trim()}let tm=title.match(/\b(\d{1,2}:\d{2})\b/);if(tm){time=tm[1];title=title.replace(tm[0],'').trim()}if(addTask(title,date,time,'none'))return 'Task saved. You can edit its date, time and repeat settings in Tasks.';return 'Please include a task name after “Add task:”.'}if(low.includes('show my tasks')||low.includes('list tasks'))return db.tasks.length?db.tasks.map(t=>(t.done?'✓ ':'• ')+t.title+(t.date?' — '+t.date:'' )).join('\n'):'You have no saved tasks yet.';if(low.includes('what can you do'))return 'I can save tasks, track completion, organise content ideas and store notes in this browser. Cloud AI, account integrations and background publishing are not enabled in this free prototype.';if(low.includes('hello')||low==='hi')return 'Hello! What would you like to organise today?';return 'I have saved your message in this chat, but this prototype does not yet have a live AI model. Try “Add task: [task name]” or use the Tasks and Social tabs.'}function send(){let i=document.getElementById('chatInput'),v=i.value.trim();if(!v)return;say('user',v);i.value='';setTimeout(()=>say('bot',respond(v)),120)}document.getElementById('sendChat').onclick=send;document.getElementById('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')send()});window.quickChat=m=>{say('user',m);say('bot',respond(m))};render();
-</script></body></html>
+const API_URL='https://ao-bot-api.j62p2tv8j8.workers.dev';
+const KEY='ao-bot-v1';
+
+async function checkApi(){
+const badge=document.getElementById('connectionStatus');
+try{
+const response=await fetch(API_URL+'/health');
+if(!response.ok)throw new Error('API unavailable');
+const data=await response.json();
+if(data.status!=='online')throw new Error('Unexpected response');
+badge.textContent='● BACKEND ONLINE';
+}catch(error){
+badge.textContent='● BACKEND OFFLINE';
+}
+}
+checkApi();
+
+let db=load();
+
+function load(){
+try{
+return JSON.parse(localStorage.getItem(KEY))||{tasks:[],posts:[],memory:''};
+}catch(e){
+return{tasks:[],posts:[],memory:''};
+}
+}
+
+function save(){
+localStorage.setItem(KEY,JSON.stringify(db));
+render();
+}
+
+function esc(s){
+return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function show(v){
+document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===v));
+document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===v));
+window.scrollTo(0,0);
+}
+
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));
+
+function taskMarkup(t){
+return `<div class="task ${t.done?'done':''}">
+<input type="checkbox" ${t.done?'checked':''} onchange="toggleTask('${t.id}')">
+<div class="taskmain"><b>${esc(t.title)}</b>
+<small>${t.date?esc(t.date):'No date'} ${t.time?' · '+esc(t.time):''} · ${esc(t.repeat||'none')}</small></div>
+<button class="btn ghost danger" style="padding:5px 8px" onclick="deleteTask('${t.id}')">×</button>
+</div>`;
+}
+
+function render(){
+let open=db.tasks.filter(t=>!t.done),done=db.tasks.filter(t=>t.done);
+document.getElementById('statOpen').textContent=open.length;
+document.getElementById('statDone').textContent=done.length;
+document.getElementById('statPosts').textContent=db.posts.length;
+
+document.getElementById('taskList').innerHTML=db.tasks.length?
+db.tasks.slice().sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')).map(taskMarkup).join(''):
+'<div class="empty">No tasks yet. Add your first task above.</div>';
+
+let today=new Date().toISOString().slice(0,10);
+let todays=db.tasks.filter(t=>!t.done&&(!t.date||t.date===today));
+document.getElementById('homeTasks').innerHTML=todays.length?
+todays.slice(0,4).map(taskMarkup).join(''):
+'<div class="empty">Nothing planned for today. Enjoy the breathing room.</div>';
+
+let next=open.filter(t=>t.date).sort((a,b)=>a.date.localeCompare(b.date))[0];
+document.getElementById('nextTask').textContent=next?
+next.title+' — '+next.date+(next.time?' at '+next.time:''):
+'No dated tasks yet.';
+
+document.getElementById('postList').innerHTML=db.posts.length?
+db.posts.slice().reverse().map((p,i)=>`<div class="item">
+<b>${esc(p.platform)} · ${esc(p.date||'Unscheduled')}</b>
+<p>${esc(p.text)}</p>
+<button class="btn ghost danger" style="margin-top:8px;padding:5px 8px" onclick="deletePost(${db.posts.length-1-i})">Delete</button>
+</div>`).join(''):
+'<div class="empty">No content ideas saved yet.</div>';
+
+document.getElementById('memoryText').value=db.memory||'';
+}
+
+function addTask(title,date,time,repeat){
+if(!title.trim())return false;
+db.tasks.push({
+id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+title:title.trim(),date,time,repeat,done:false,
+created:new Date().toISOString()
+});
+save();
+return true;
+}
+
+document.getElementById('addTask').onclick=()=>{
+let ok=addTask(
+document.getElementById('taskTitle').value,
+document.getElementById('taskDate').value,
+document.getElementById('taskTime').value,
+document.getElementById('taskRepeat').value
+);
+if(ok){
+document.getElementById('taskTitle').value='';
+document.getElementById('taskTitle').focus();
+}
+};
+
+window.toggleTask=id=>{
+let t=db.tasks.find(x=>x.id===id);
+if(t)t.done=!t.done;
+save();
+};
+
+window.deleteTask=id=>{
+db.tasks=db.tasks.filter(x=>x.id!==id);
+save();
+};
+
+document.getElementById('addPost').onclick=()=>{
+let text=document.getElementById('postText').value.trim();
+if(!text)return;
+db.posts.push({
+platform:document.getElementById('postPlatform').value,
+text,
+date:document.getElementById('postDate').value
+});
+document.getElementById('postText').value='';
+save();
+};
+
+window.deletePost=i=>{
+db.posts.splice(i,1);
+save();
+};
+
+document.getElementById('saveMemory').onclick=()=>{
+db.memory=document.getElementById('memoryText').value;
+save();
+document.getElementById('memoryStatus').textContent='Saved on this device.';
+};
+
+document.getElementById('exportData').onclick=()=>{
+let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});
+let a=document.createElement('a');
+a.href=URL.createObjectURL(blob);
+a.download='ao-bot-backup.json';
+a.click();
+URL.revokeObjectURL(a.href);
+};
+
+document.getElementById('clearData').onclick=()=>{
+if(confirm('Delete all AO Bot prototype data from this browser? Export a backup first if needed.')){
+db={tasks:[],posts:[],memory:''};
+save();
+}
+};
+
+function say(who,msg){
+let d=document.createElement('div');
+d.className='bubble '+who;
+d.textContent=msg;
+let box=document.getElementById('chatbox');
+box.appendChild(d);
+box.scrollTop=box.scrollHeight;
+}
+
+function respond(msg){
+let s=msg.trim(),low=s.toLowerCase();
+
+if(low.startsWith('add task:')){
+let title=s.slice(9).trim(),date='',time='';
+let dm=title.match(/\b(\d{4}-\d{2}-\d{2})\b/);
+if(dm){date=dm[1];title=title.replace(dm[0],'').trim();}
+let tm=title.match(/\b(\d{1,2}:\d{2})\b/);
+if(tm){time=tm[1];title=title.replace(tm[0],'').trim();}
+if(addTask(title,date,time,'none'))return 'Task saved. You can edit its date, time and repeat settings in Tasks.';
+return 'Please include a task name after “Add task:”.';
+}
+
+if(low.includes('show my tasks')||low.includes('list tasks'))
+return db.tasks.length?
+db.tasks.map(t=>(t.done?'✓ ':'• ')+t.title+(t.date?' — '+t.date:'')).join('\n'):
+'You have no saved tasks yet.';
+
+if(low.includes('what can you do'))
+return 'I can save tasks, track completion, organise content ideas and store notes in this browser. Live AI and social publishing are not enabled yet.';
+
+if(low.includes('hello')||low==='hi')
+return 'Hello! What would you like to organise today?';
+
+return 'This prototype does not yet have a live AI model. Try “Add task: [task name]” or use the Tasks and Social tabs.';
+}
+
+function send(){
+let input=document.getElementById('chatInput');
+let value=input.value.trim();
+if(!value)return;
+say('user',value);
+input.value='';
+setTimeout(()=>say('bot',respond(value)),120);
+}
+
+document.getElementById('sendChat').onclick=send;
+document.getElementById('chatInput').addEventListener('keydown',e=>{
+if(e.key==='Enter')send();
+});
+
+window.quickChat=message=>{
+say('user',message);
+say('bot',respond(message));
+};
+
+render();
+</script>
+</body>
+</html>
